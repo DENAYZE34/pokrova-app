@@ -15,7 +15,7 @@ export function Logo({ className, markOnly = false }: LogoProps) {
   return (
     <span className={cn("inline-flex items-center gap-2.5", className)}>
       <Image
-        src="/logo-mark-transparent.png"
+        src="/pokrova-app/logo-mark-transparent.png"
         alt=""
         width={30}
         height={30}

@@ -23,10 +23,10 @@ export function HeroCinematic() {
         muted
         loop
         playsInline
-        poster="/video/hero-couple-poster.jpg"
+        poster="/pokrova-app/video/hero-couple-poster.jpg"
         className="absolute inset-0 h-full w-full object-cover"
       >
-        <source src="/video/hero-couple-web.mp4" type="video/mp4" />
+        <source src="/pokrova-app/video/hero-couple-web.mp4" type="video/mp4" />
       </video>
 
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/25 to-ink/10" />
