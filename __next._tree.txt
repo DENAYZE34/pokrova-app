@@ -9,4 +9,4 @@
 :HL["/pokrova-app/_next/static/media/ec33ee2db8337cf3-s.p.3fktc8x8zr9e8.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/pokrova-app/_next/static/media/f462257512209772-s.p.39pl-v7c3qrze.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 1:[["children",{"s":"__PAGE__","h":160}]]
-0:{"b":"z55opCCGKVR30PtLyUnEU","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"djhTToA4hC_nAcilzwXGs","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
