@@ -1,0 +1,37 @@
+1:"$Sreact.fragment"
+2:"/pokrova-app/_next/static/chunks/3kd0gwfm-w7nu.js"
+3:I[39756,["$2"],"default"]
+4:I[37457,["$2"],"default"]
+8:"/pokrova-app/_next/static/chunks/07olf30vy-otd.js"
+9:"/pokrova-app/_next/static/chunks/3z9zfys0snfgv.js"
+a:"/pokrova-app/_next/static/chunks/0dmfitw94p75s.js"
+b:I[7901,["$2","$8","$9","$a"],"SmoothScroll"]
+c:I[22016,["$2","$8","$9","$a"],""]
+d:I[85437,["$2","$8","$9","$a"],"Image"]
+e:I[59544,["$2","$8","$9","$a"],"Button"]
+f:I[17706,["$2","$8","$9","$a"],"Hero"]
+10:I[5142,["$2","$8","$9","$a"],"HowItWorks"]
+11:I[55441,["$2","$8","$9","$a"],"TrustSection"]
+18:"ViewportBoundary"
+19:I[97367,["$2"],"$18"]
+1a:"MetadataBoundary"
+1b:I[97367,["$2"],"$1a"]
+1c:"$Sreact.suspense"
+1d:I[27201,["$2"],"IconMark"]
+:HL["/pokrova-app/_next/static/chunks/1ankmg9ucly5r.css","style"]
+6:X
+7:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[[["$","$Lb",null,{}],["$","header",null,{"className":"sticky top-0 z-40 border-b border-line/70 bg-cream/85 backdrop-blur-md","children":["$","div",null,{"className":"mx-auto flex h-18 max-w-6xl items-center justify-between px-6 py-4","children":[["$","$Lc",null,{"href":"/","children":["$","span",null,{"className":"inline-flex items-center gap-2.5","children":[["$","$Ld",null,{"src":"/logo-mark-transparent.png","alt":"","width":30,"height":30,"className":"h-[30px] w-[30px] object-contain","aria-hidden":"true"}],["$","span",null,{"className":"font-display text-xl leading-none text-ink","children":"Pokrova"}]]}]}],["$","nav",null,{"className":"hidden items-center gap-8 text-sm md:flex","children":[["$","$Lc",null,{"href":"/how-it-works","className":"group relative py-1 text-ink-soft transition-colors hover:text-ink","children":["Як це працює",["$","span",null,{"className":"absolute inset-x-0 -bottom-0.5 h-px origin-left scale-x-0 bg-clay transition-transform duration-300 ease-out group-hover:scale-x-100"}]]}],["$","$Lc",null,{"href":"/safety","className":"group relative py-1 text-ink-soft transition-colors hover:text-ink","children":["Безпека",["$","span",null,{"className":"absolute inset-x-0 -bottom-0.5 h-px origin-left scale-x-0 bg-clay transition-transform duration-300 ease-out group-hover:scale-x-100"}]]}],["$","$Lc",null,{"href":"/pricing","className":"group relative py-1 text-ink-soft transition-colors hover:text-ink","children":["Тарифи",["$","span",null,{"className":"absolute inset-x-0 -bottom-0.5 h-px origin-left scale-x-0 bg-clay transition-transform duration-300 ease-out group-hover:scale-x-100"}]]}]]}],["$","div",null,{"className":"flex items-center gap-3","children":[["$","$Lc",null,{"href":"/sign-in","className":"hidden text-sm text-ink-soft hover:text-ink sm:block","children":"Увійти"}],["$","$Lc",null,{"href":"/onboarding","children":["$","$Le",null,{"size":"sm","children":"Приєднатися"}]}]]}]]}]}],["$","main",null,{"className":"flex-1","children":[["$","$Lf",null,{}],["$","$L10",null,{}],["$","$L11",null,{}]]}],["$","footer",null,{"className":"border-t border-line px-6 py-12","children":["$","div",null,{"className":"mx-auto flex max-w-6xl flex-col gap-6 sm:flex-row sm:items-center sm:justify-between","children":[["$","div",null,{"children":[["$","span",null,{"className":"inline-flex items-center gap-2.5","children":[["$","$Ld",null,{"src":"/logo-mark-transparent.png","alt":"","width":30,"height":30,"className":"h-[30px] w-[30px] object-contain","aria-hidden":"true"}],["$","span",null,{"className":"font-display text-xl leading-none text-ink","children":"Pokrova"}]]}],["$","p",null,{"className":"mt-2 text-sm text-ink-soft","children":"Простір для свідомих стосунків."}]]}],"$L12"]}]}]],["$L13","$L14","$L15"],"$L16"]}],"p":"$@17","v":null,"s":"$6"}}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/pokrova-app/_next/static/chunks/1ankmg9ucly5r.css","precedence":"next"}],["$","script","script-0",{"src":"/pokrova-app/_next/static/chunks/3kd0gwfm-w7nu.js","async":true}]],["$","html",null,{"lang":"uk","className":"VdDlCq_variable d87yUW_variable h-full antialiased","children":["$","body",null,{"className":"min-h-full flex flex-col bg-cream text-ink","children":["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}],"notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]]}]}]}]]}],"p":"$@5","v":null,"s":"$6"},"c":"$Q7"},"h":{"r":["$","$1","h",{"children":[null,["$","$L19",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L1b",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$1c",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Pokrova — простір для свідомих стосунків"}],["$","meta","1",{"name":"description","content":"Pokrova — українська християнська платформа знайомств: довіра, реальні профілі та намір на серйозні стосунки."}],["$","link","2",{"rel":"icon","href":"/pokrova-app/favicon.ico?favicon.117ezoe8m31dk.ico","sizes":"48x48","type":"image/x-icon"}],["$","$L1d","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@1e","v":null,"s":"$6"}},"u":"$@1f","b":"-dmgp9rt6BAU7XQPcoOhj"}
+20:I[97367,["$2"],"OutletBoundary"]
+12:["$","nav",null,{"className":"flex flex-wrap gap-x-6 gap-y-2 text-sm text-ink-soft","children":[["$","$Lc",null,{"href":"/safety","className":"hover:text-ink","children":"Безпека"}],["$","$Lc",null,{"href":"/privacy","className":"hover:text-ink","children":"Приватність"}],["$","$Lc",null,{"href":"/terms","className":"hover:text-ink","children":"Умови використання"}],["$","$Lc",null,{"href":"/support","className":"hover:text-ink","children":"Підтримка"}]]}]
+13:["$","script","script-0",{"src":"/pokrova-app/_next/static/chunks/07olf30vy-otd.js","async":true}]
+14:["$","script","script-1",{"src":"/pokrova-app/_next/static/chunks/3z9zfys0snfgv.js","async":true}]
+15:["$","script","script-2",{"src":"/pokrova-app/_next/static/chunks/0dmfitw94p75s.js","async":true}]
+16:["$","$L20",null,{"children":["$","$1c",null,{"name":"Next.MetadataOutlet","children":"$@21"}]}]
+6:300
+21:null
+1f:true
+6:C
+5:"$undefined"
+1e:"$undefined"
+17:"$undefined"

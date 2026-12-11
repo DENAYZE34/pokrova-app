@@ -1,0 +1,13 @@
+:HL["/pokrova-app/_next/static/chunks/1ankmg9ucly5r.css","style"]
+:HL["/pokrova-app/_next/static/media/1d0bb6ba8433fca1-s.p.2zyohmvb-ks7f.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/pokrova-app/_next/static/media/449ca871b3feda0d-s.p.40cuxcnm0oaf2.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/pokrova-app/_next/static/media/5f7025a340c0f0da-s.p.27fa3ydrbgk29.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/pokrova-app/_next/static/media/6e74c70e8d776c42-s.p.0iqen1t80zg64.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/pokrova-app/_next/static/media/90bfca24981de995-s.p.0izitdbyxo4j2.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/pokrova-app/_next/static/media/9d036f80216c14ee-s.p.3u4lli0-axodc.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/pokrova-app/_next/static/media/b0e156020fd1d73f-s.p.3jppgd0xzx-0d.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/pokrova-app/_next/static/media/ec33ee2db8337cf3-s.p.3fktc8x8zr9e8.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/pokrova-app/_next/static/media/f462257512209772-s.p.39pl-v7c3qrze.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":"safety","h":96,"c":"$Q2"}]]
+0:{"b":"-dmgp9rt6BAU7XQPcoOhj","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
