@@ -1,75 +1,54 @@
-"use client";
-
-import { motion } from "motion/react";
 import { Eye, Lock, ShieldAlert, ShieldCheck } from "lucide-react";
+import { Reveal } from "@/components/landing/Reveal";
 
-const points = [
+const POINTS = [
   {
     icon: ShieldCheck,
-    title: "Верифікація — умова входу, не бейджик",
-    body: "Жоден з американських конкурентів, яких ми вивчали, не робить перевірку особи обов'язковою до переписки. У нас це перший крок.",
+    title: "Перевірка особи до першого листа",
+    body: "Селфі звіряється з фото профілю ще до того, як можна написати. У великих американських сервісах це лише необов'язковий значок.",
+  },
+  {
+    icon: Lock,
+    title: "Безпечний період листування",
+    body: "Номери, @нікнейми й посилання приховані, доки ви трохи не поспілкуєтесь. Шахраї найчастіше одразу тягнуть у месенджер.",
   },
   {
     icon: Eye,
     title: "Ціна видно одразу",
-    body: "Умови підписки й автопродовження показані до того, як ви заповните анкету — не після. Відмінити можна одним дотиком у профілі.",
+    body: "Умови підписки й автопродовження показані до того, як ви заповните анкету. Скасувати можна одним дотиком у профілі.",
   },
   {
     icon: ShieldAlert,
-    title: "Сторінка про реальні схеми шахрайства",
-    body: "Окремий, завжди актуальний розділ з прикладами того, як саме намагаються обманути — адаптований під українські реалії, не перекладений з англійської.",
-  },
-  {
-    icon: Lock,
-    title: "Дані про віру — під вашим контролем",
-    body: "Конфесію й частоту відвідування церкви можна приховати з публічного профілю. Це чутливі дані, і рішення, кому їх показувати, ваше.",
+    title: "Дані про віру під вашим контролем",
+    body: "Конфесію й частоту відвідування церкви можна приховати з публічного профілю. Кому їх показувати, вирішуєте ви.",
   },
 ];
 
 export function TrustSection() {
   return (
-    <section id="trust" className="px-6 py-24">
-      <div className="mx-auto max-w-6xl">
-        <motion.div
-          initial={{ opacity: 0, y: 14 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-          className="max-w-xl"
-        >
-          <p className="text-sm font-medium text-sage-deep">
-            Безпека й довіра
-          </p>
-          <h2 className="font-display mt-3 text-4xl text-ink">
-            Збудовано на помилках, які ми вивчили в інших
-          </h2>
-          <p className="mt-4 text-ink-soft">
-            Перед запуском ми розібрали скарги реальних користувачів
-            eHarmony, Christian Mingle та ChristianCafe — і спроєктували
-            Pokrova так, щоб не повторювати ці ж проблеми.
-          </p>
-        </motion.div>
+    <section id="trust" aria-labelledby="trust-heading" className="bg-espresso px-6 py-28 text-cream sm:py-36">
+      <div className="mx-auto max-w-7xl">
+        <div className="grid gap-12 lg:grid-cols-[1fr_1.4fr] lg:gap-24">
+          <Reveal>
+            <p className="text-sm font-medium text-gold">Безпека й довіра</p>
+            <h2 id="trust-heading" className="mt-4 text-4xl leading-[1.05] sm:text-6xl">
+              Збудовано на помилках, <span className="italic text-gold">які ми вивчили</span>
+            </h2>
+            <p className="mt-6 max-w-md text-lg leading-relaxed text-cream/70">
+              Перед запуском ми розібрали скарги користувачів Christian Mingle, eHarmony та ChristianCafe і
+              спроєктували Pokrova так, щоб не повторити їхніх проблем.
+            </p>
+          </Reveal>
 
-        <div className="mt-14 grid gap-8 md:grid-cols-2">
-          {points.map((point, index) => (
-            <motion.div
-              key={point.title}
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-80px" }}
-              transition={{ duration: 0.5, delay: index * 0.08, ease: [0.16, 1, 0.3, 1] }}
-              whileHover={{ y: -4 }}
-              className="rounded-3xl border border-line bg-white/70 p-7 transition-shadow hover:shadow-[0_24px_48px_-28px_rgba(43,36,32,0.3)]"
-            >
-              <point.icon className="h-6 w-6 text-sage-deep" strokeWidth={1.75} />
-              <h3 className="font-display mt-4 text-xl text-ink">
-                {point.title}
-              </h3>
-              <p className="mt-2 text-[0.95rem] leading-relaxed text-ink-soft">
-                {point.body}
-              </p>
-            </motion.div>
-          ))}
+          <ul className="grid gap-x-12 sm:grid-cols-2">
+            {POINTS.map(({ icon: Icon, title, body }, index) => (
+              <Reveal key={title} as="li" delay={index * 0.08} className="border-t border-cream/15 py-8">
+                <Icon className="h-6 w-6 text-gold" strokeWidth={1.5} aria-hidden="true" />
+                <h3 className="mt-5 text-2xl">{title}</h3>
+                <p className="mt-3 leading-relaxed text-cream/65">{body}</p>
+              </Reveal>
+            ))}
+          </ul>
         </div>
       </div>
     </section>

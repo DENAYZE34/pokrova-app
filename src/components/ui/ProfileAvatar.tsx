@@ -10,10 +10,10 @@ interface ProfileAvatarProps {
 // Each variant is a linen base (the site's own cream ramp) paired with one
 // embroidery thread color from the real palette — never an invented hue.
 const VARIANTS = [
-  { base: "#f2ead9", baseDeep: "#e7ddc9", thread: "#c2673f", threadDeep: "#a14e2c" },
+  { base: "#f3ecdf", baseDeep: "#e6dccb", thread: "#7b2335", threadDeep: "#5e1626" },
   { base: "#efe9db", baseDeep: "#e2d8c3", thread: "#6f7d5e", threadDeep: "#556147" },
-  { base: "#f3ebe0", baseDeep: "#e8dcc8", thread: "#b8862e", threadDeep: "#8f6a22" },
-  { base: "#f0e8da", baseDeep: "#e4d9c2", thread: "#a14e2c", threadDeep: "#7c3b21" },
+  { base: "#f4ede1", baseDeep: "#e8dcc8", thread: "#b08d57", threadDeep: "#8a6c3e" },
+  { base: "#f0e8da", baseDeep: "#e4d9c2", thread: "#5e1626", threadDeep: "#3f0e19" },
 ];
 
 function hashSeed(seed: string): number {
@@ -50,8 +50,10 @@ export function ProfileAvatar({ name, seed, photoUrl, className }: ProfileAvatar
       style={{ backgroundColor: variant.base }}
     >
       {photoUrl ? (
+        // Portraits put the face in the upper third: anchor crops there so a
+        // wide or round frame never cuts the face off.
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={photoUrl} alt={name} className="absolute inset-0 h-full w-full object-cover" />
+        <img src={photoUrl} alt={name} className="absolute inset-0 h-full w-full object-cover object-[50%_22%]" />
       ) : null}
 
       <svg className="absolute inset-0 h-full w-full" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -73,9 +75,14 @@ export function ProfileAvatar({ name, seed, photoUrl, className }: ProfileAvatar
             />
           </pattern>
         </defs>
-        {photoUrl ? null : <rect width="100%" height="100%" fill={`url(#${weaveId})`} />}
-        <rect width="100%" height="22" fill={`url(#${stitchId})`} />
-        <rect width="100%" height="22" y="calc(100% - 22px)" fill={`url(#${stitchId})`} />
+        {/* A real photo is shown clean, edge to edge; the stitch frame dresses only the placeholder. */}
+        {photoUrl ? null : (
+          <>
+            <rect width="100%" height="100%" fill={`url(#${weaveId})`} />
+            <rect width="100%" height="22" fill={`url(#${stitchId})`} />
+            <rect width="100%" height="22" y="calc(100% - 22px)" fill={`url(#${stitchId})`} />
+          </>
+        )}
       </svg>
 
       {photoUrl ? null : (

@@ -1,8 +1,14 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { requireUserId } from "@/lib/require-auth";
-import { getProfileByUserId, getThreadMessages } from "@/server/queries";
+import {
+  getContactExchangeState,
+  getProfileByUserId,
+  getSafePeriodState,
+  getThreadMessages,
+} from "@/server/queries";
 import { AppNav } from "@/components/app/AppNav";
+import { ContactExchangePanel } from "@/components/messages/ContactExchangePanel";
 import { MessageComposer } from "@/components/messages/MessageComposer";
 import { MessageThread } from "@/components/messages/MessageThread";
 import { ProfileAvatar } from "@/components/ui/ProfileAvatar";
@@ -20,10 +26,12 @@ export default async function ThreadPage({ params }: ThreadPageProps) {
   const userId = await requireUserId();
   const { partnerId } = await params;
 
-  const [partnerProfile, myProfile, messages] = await Promise.all([
+  const [partnerProfile, myProfile, messages, safePeriod, exchange] = await Promise.all([
     getProfileByUserId(partnerId),
     getProfileByUserId(userId),
     getThreadMessages(userId, partnerId),
+    getSafePeriodState(userId, partnerId),
+    getContactExchangeState(userId, partnerId),
   ]);
 
   if (!partnerProfile) {
@@ -52,6 +60,16 @@ export default async function ThreadPage({ params }: ThreadPageProps) {
 
         <div className="mt-6 flex flex-col gap-3 rounded-2xl border border-line bg-white/60 p-4">
           <MessageThread messages={messages} currentUserId={userId} />
+        </div>
+
+        <div className="mt-6">
+          <ContactExchangePanel
+            partnerId={partnerId}
+            partnerName={partnerProfile.name}
+            safePeriod={safePeriod}
+            exchange={exchange}
+            myProfileActive={myProfile?.status !== "PAUSED"}
+          />
         </div>
 
         <div className="mt-6">

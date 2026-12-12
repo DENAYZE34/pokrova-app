@@ -29,6 +29,19 @@ export const sendMessageSchema = z.object({
   body: z.string().trim().min(1, "Повідомлення не може бути порожнім").max(2000),
 });
 
+export const shareContactSchema = z.object({
+  partnerId: z.string().min(1),
+  contact: z.string().trim().min(3, "Вкажіть контакт").max(100, "Занадто довгий контакт"),
+});
+
+export const setPausedSchema = z.object({
+  paused: z.boolean(),
+});
+
+export const recordOutcomeSchema = z.object({
+  outcome: z.enum(["TOGETHER", "NOT_WORKED"]),
+});
+
 export const updateProfileSchema = z.object({
   promptAnswer: z.string().trim().min(1, "Напишіть відповідь").max(600),
   community: z.string().trim().max(120).optional().or(z.literal("")),

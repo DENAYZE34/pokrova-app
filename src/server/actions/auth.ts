@@ -13,6 +13,8 @@ const SIGN_IN_LIMIT = { max: 10, windowSeconds: 15 * 60 };
 export interface ActionResult {
   success: boolean;
   error?: string;
+  // Non-error information for the user, e.g. "contacts were hidden".
+  notice?: string;
 }
 
 export async function signUpAction(formValues: unknown): Promise<ActionResult> {

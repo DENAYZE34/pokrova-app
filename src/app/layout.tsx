@@ -1,16 +1,19 @@
 import type { Metadata } from "next";
-import { Playfair_Display, Inter } from "next/font/google";
+import { Cormorant_Garamond, Manrope } from "next/font/google";
 import "./globals.css";
 
-const displayFont = Playfair_Display({
-  variable: "--font-fraunces",
+// Cormorant: high-contrast display serif with full Cyrillic, the premium
+// editorial voice. Manrope: quiet geometric body face (not Inter, per the
+// anti-default rule in docs/design-system.md).
+const displayFont = Cormorant_Garamond({
+  variable: "--font-display-face",
   subsets: ["latin", "latin-ext", "cyrillic"],
-  weight: ["400", "500", "600"],
+  weight: ["500", "600", "700"],
   style: ["normal", "italic"],
 });
 
-const inter = Inter({
-  variable: "--font-inter",
+const bodyFont = Manrope({
+  variable: "--font-body-face",
   subsets: ["latin", "latin-ext", "cyrillic"],
 });
 
@@ -24,7 +27,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="uk"
-      className={`${displayFont.variable} ${inter.variable} h-full antialiased`}
+      className={`${displayFont.variable} ${bodyFont.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-cream text-ink">
         {children}

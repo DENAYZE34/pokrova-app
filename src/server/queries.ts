@@ -1,6 +1,7 @@
 import "server-only";
 import { prisma } from "@/lib/prisma";
 import type { Profile } from "@prisma/client";
+import { computeSafePeriod, isCheckInDue, type SafePeriodState } from "@/lib/safe-period";
 
 const AGE_MATCH_RANGE = 5;
 
@@ -52,7 +53,7 @@ export async function getDiscoveryProfiles(currentUserId: string): Promise<Score
   if (!me) return [];
 
   const candidates = await prisma.profile.findMany({
-    where: { userId: { not: currentUserId } },
+    where: { userId: { not: currentUserId }, status: "ACTIVE" },
     orderBy: { createdAt: "desc" },
   });
 
@@ -94,6 +95,66 @@ export async function getConversations(currentUserId: string): Promise<Conversat
   }
 
   return summaries;
+}
+
+export async function getSafePeriodState(currentUserId: string, partnerId: string): Promise<SafePeriodState> {
+  const [me, partner, mySentCount, partnerSentCount] = await Promise.all([
+    getProfileByUserId(currentUserId),
+    getProfileByUserId(partnerId),
+    prisma.message.count({ where: { senderId: currentUserId, recipientId: partnerId } }),
+    prisma.message.count({ where: { senderId: partnerId, recipientId: currentUserId } }),
+  ]);
+
+  return computeSafePeriod({
+    myVerified: me?.verificationStatus === "VERIFIED",
+    partnerVerified: partner?.verificationStatus === "VERIFIED",
+    mySentCount,
+    partnerSentCount,
+  });
+}
+
+export interface ContactExchangeState {
+  myContact: string | null;
+  partnerHasShared: boolean;
+  // Only revealed once both sides have shared (mutual consent).
+  partnerContact: string | null;
+}
+
+export async function getContactExchangeState(
+  currentUserId: string,
+  partnerId: string,
+): Promise<ContactExchangeState> {
+  const [mine, theirs] = await Promise.all([
+    prisma.contactShare.findUnique({
+      where: { fromUserId_toUserId: { fromUserId: currentUserId, toUserId: partnerId } },
+    }),
+    prisma.contactShare.findUnique({
+      where: { fromUserId_toUserId: { fromUserId: partnerId, toUserId: currentUserId } },
+    }),
+  ]);
+
+  return {
+    myContact: mine?.contact ?? null,
+    partnerHasShared: theirs !== null,
+    partnerContact: mine && theirs ? theirs.contact : null,
+  };
+}
+
+export async function getCheckInDue(currentUserId: string): Promise<boolean> {
+  const [profile, lastOutcome] = await Promise.all([
+    getProfileByUserId(currentUserId),
+    prisma.connectionOutcome.findFirst({
+      where: { userId: currentUserId },
+      orderBy: { createdAt: "desc" },
+    }),
+  ]);
+  if (!profile) return false;
+
+  return isCheckInDue({
+    status: profile.status,
+    pausedAt: profile.pausedAt,
+    lastOutcomeAt: lastOutcome?.createdAt ?? null,
+  });
 }
 
 export async function getThreadMessages(currentUserId: string, partnerId: string) {

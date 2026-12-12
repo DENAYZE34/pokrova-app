@@ -1,89 +1,113 @@
 "use client";
 
 /**
- * Variant B — cinematic scene. The background is a real stock video (Pexels,
- * free license, "Couple Having a Date at the Park" by Ron Lach,
+ * Cinematic hero. The background is a real stock video (Pexels, free license,
+ * "Couple Having a Date at the Park" by Ron Lach,
  * https://www.pexels.com/video/couple-having-a-date-at-the-park-10602203/,
- * re-encoded to public/video/hero-couple-web.mp4 for size), not an
- * illustration or anything generated — per the user's explicit instruction
- * that the background must be real footage, not AI/drawn visuals. Text sits
- * on a dedicated frosted panel with a strong scrim so it stays readable
- * regardless of what's playing behind it.
+ * re-encoded to public/video/hero-couple-web.mp4) — the user explicitly asked
+ * for real footage here, not AI/drawn visuals. Structure follows Christian
+ * Mingle's hero (promise + start with e-mail), styled as light-luxury editorial.
  */
 
-import Link from "next/link";
-import { motion } from "motion/react";
-import { MagneticButton } from "@/components/ui/MagneticButton";
+import { motion, useReducedMotion } from "motion/react";
+import { ArrowRight, Lock, ShieldCheck, Sparkle } from "lucide-react";
+import { Button } from "@/components/ui/Button";
+
+const EASE_OUT = [0.16, 1, 0.3, 1] as const;
+
+const PROMISES = [
+  { icon: ShieldCheck, text: "Кожна анкета перевірена селфі" },
+  { icon: Sparkle, text: "До 7 анкет на день, не нескінченна стрічка" },
+  { icon: Lock, text: "Безпечний період листування" },
+];
 
 export function HeroCinematic() {
+  const reduceMotion = useReducedMotion();
+  const rise = (delay: number) => ({
+    initial: { opacity: 0, y: 22 },
+    animate: { opacity: 1, y: 0 },
+    transition: { duration: reduceMotion ? 0 : 0.9, delay: reduceMotion ? 0 : delay, ease: EASE_OUT },
+  });
+
   return (
-    <section className="relative isolate h-screen w-full overflow-hidden bg-ink">
+    <section aria-label="Pokrova — знайомства для християн" className="relative isolate min-h-[100svh] w-full overflow-hidden bg-espresso">
       <video
         autoPlay
         muted
         loop
         playsInline
+        aria-hidden="true"
         poster="/video/hero-couple-poster.jpg"
         className="absolute inset-0 h-full w-full object-cover"
       >
         <source src="/video/hero-couple-web.mp4" type="video/mp4" />
       </video>
 
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/25 to-ink/10" />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-espresso/90 via-espresso/55 to-espresso/10" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-espresso/85 to-transparent" />
 
-      <div className="relative z-10 flex h-full flex-col justify-end px-6 pb-16 sm:px-12 sm:pb-24">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-          className="mx-auto w-full max-w-6xl rounded-[28px] border border-cream/15 bg-ink/45 p-8 backdrop-blur-md sm:p-10"
-        >
-          <div className="max-w-xl overflow-hidden">
-            <motion.h1
-              initial={{ y: "100%" }}
-              animate={{ y: 0 }}
-              transition={{ duration: 0.9, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
-              className="font-display text-4xl leading-[1.05] text-cream sm:text-5xl md:text-6xl"
-            >
-              Знайомства
-              <br />
-              <span className="italic text-[#f3c781]">з наміром</span>, не з азартом.
-            </motion.h1>
-          </div>
-
-          <motion.p
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.75 }}
-            className="mt-5 max-w-md text-base text-cream/90 sm:text-lg"
-          >
-            Платформа для українських християн, які шукають серйозні стосунки — підтверджені
-            профілі, щоденна куратна добірка, простір, де про віру можна говорити чесно.
+      <div className="relative z-10 mx-auto flex min-h-[100svh] max-w-7xl flex-col justify-end px-6 pb-14 pt-32 sm:pb-20">
+        <div className="max-w-2xl">
+          <motion.p {...rise(0.1)} className="flex items-center gap-3 text-sm text-gold">
+            <span className="h-px w-10 bg-gold" aria-hidden="true" />
+            Християнська спільнота знайомств для українців
           </motion.p>
 
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.95 }}
-            className="mt-7"
+          <motion.h1
+            {...rise(0.25)}
+            className="mt-6 text-5xl leading-[0.98] text-cream sm:text-7xl lg:text-[5.5rem]"
           >
-            <Link href="/onboarding">
-              <MagneticButton size="lg">Почати знайомство</MagneticButton>
-            </Link>
-          </motion.div>
-        </motion.div>
-      </div>
+            Любов, яку <span className="italic text-gold">веде віра</span>.
+          </motion.h1>
 
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1, y: [0, 8, 0] }}
-        transition={{ opacity: { delay: 1.4, duration: 0.5 }, y: { delay: 1.6, duration: 1.8, repeat: Infinity, ease: "easeInOut" } }}
-        className="absolute bottom-6 left-1/2 z-10 -translate-x-1/2 text-cream/70"
-      >
-        <div className="h-8 w-5 rounded-full border border-cream/50 p-1">
-          <div className="h-1.5 w-1.5 rounded-full bg-cream/80" />
+          <motion.p {...rise(0.45)} className="mt-6 max-w-lg text-lg leading-relaxed text-cream/85">
+            Pokrova допомагає зустріти людину, яка поділяє ваші цінності й готова до серйозних стосунків.
+            Справжні люди, перевірені профілі, розмови по суті.
+          </motion.p>
+
+          <motion.form
+            {...rise(0.6)}
+            action="/onboarding"
+            method="get"
+            className="mt-9 flex max-w-lg flex-col gap-3 sm:flex-row"
+          >
+            <label htmlFor="hero-email" className="sr-only">
+              Ваша електронна пошта
+            </label>
+            <input
+              id="hero-email"
+              name="email"
+              type="email"
+              autoComplete="email"
+              required
+              placeholder="Ваша електронна пошта"
+              className="h-14 flex-1 rounded-full border border-cream/25 bg-cream/10 px-6 text-base text-cream placeholder:text-cream/55 backdrop-blur-sm transition-colors focus:border-gold focus:bg-cream/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold/60"
+            />
+            <Button type="submit" size="lg" variant="light" className="h-14">
+              Почати безкоштовно
+              <ArrowRight
+                className="h-4 w-4 transition-transform duration-300 group-hover/button:translate-x-1"
+                aria-hidden="true"
+              />
+            </Button>
+          </motion.form>
+          <motion.p {...rise(0.7)} className="mt-3 pl-6 text-xs text-cream/60">
+            Реєстрація безкоштовна. Умови підписки видно до оплати, без прихованих списань.
+          </motion.p>
         </div>
-      </motion.div>
+
+        <motion.ul
+          {...rise(0.85)}
+          className="mt-14 flex flex-col gap-4 border-t border-cream/15 pt-6 text-sm text-cream/80 sm:flex-row sm:gap-10"
+        >
+          {PROMISES.map(({ icon: Icon, text }) => (
+            <li key={text} className="flex items-center gap-3">
+              <Icon className="h-4 w-4 shrink-0 text-gold" strokeWidth={1.75} aria-hidden="true" />
+              {text}
+            </li>
+          ))}
+        </motion.ul>
+      </div>
     </section>
   );
 }

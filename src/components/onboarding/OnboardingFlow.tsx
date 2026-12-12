@@ -3,9 +3,8 @@
 import { useState, useTransition } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import { AuthCard } from "@/components/ui/AuthCard";
+import { AuthLayout } from "@/components/ui/AuthLayout";
 import { Button } from "@/components/ui/Button";
-import { LivingBackground } from "@/components/ui/LivingBackground";
 import { ProgressIndicator } from "@/components/onboarding/ProgressIndicator";
 import {
   EMPTY_ONBOARDING_DATA,
@@ -20,9 +19,13 @@ import { StepPrompts } from "@/components/onboarding/steps/StepPrompts";
 import { StepVerify } from "@/components/onboarding/steps/StepVerify";
 import { signUpAction } from "@/server/actions/auth";
 
-export function OnboardingFlow() {
+interface OnboardingFlowProps {
+  initialEmail?: string;
+}
+
+export function OnboardingFlow({ initialEmail = "" }: OnboardingFlowProps) {
   const [stepIndex, setStepIndex] = useState(0);
-  const [data, setData] = useState<OnboardingData>(EMPTY_ONBOARDING_DATA);
+  const [data, setData] = useState<OnboardingData>({ ...EMPTY_ONBOARDING_DATA, email: initialEmail });
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
 
@@ -56,9 +59,8 @@ export function OnboardingFlow() {
   }
 
   return (
-    <div className="relative mx-auto flex min-h-screen max-w-md flex-col justify-center px-6 py-16">
-      <LivingBackground />
-      <AuthCard>
+    <AuthLayout>
+      <div>
         <ProgressIndicator currentIndex={stepIndex} />
 
         <AnimatePresence mode="wait">
@@ -105,7 +107,7 @@ export function OnboardingFlow() {
             </Button>
           )}
         </div>
-      </AuthCard>
-    </div>
+      </div>
+    </AuthLayout>
   );
 }

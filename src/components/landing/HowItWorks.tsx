@@ -1,75 +1,53 @@
-"use client";
+import { Reveal } from "@/components/landing/Reveal";
 
-import { motion } from "motion/react";
-import { MessageCircleHeart, ScrollText, Sparkle, UserCheck } from "lucide-react";
-
-const steps = [
+const STEPS = [
   {
-    icon: ScrollText,
-    title: "Розкажіть про себе — без поспіху",
-    body: "Коротка форма спочатку: ім'я, вік, місто. Питання про віру, цінності й плани на родину йдуть окремим, непримусовим кроком.",
+    title: "Розкажіть про себе без поспіху",
+    body: "Спочатку коротка форма: ім'я, вік, місто. Питання про віру, цінності й плани на родину йдуть окремим кроком, у вашому темпі.",
   },
   {
-    icon: UserCheck,
     title: "Підтвердіть, що це справді ви",
-    body: "Фотоселфі звіряється з головним фото профілю ще до того, як можна почати листування. Це обов'язково, не опція.",
+    body: "Селфі звіряється з головним фото профілю ще до першого листа. Це обов'язково для всіх, а не значок за бажанням.",
   },
   {
-    icon: Sparkle,
     title: "Отримуйте добірку, а не стрічку",
-    body: "Щодня — кілька ретельно підібраних анкет замість нескінченного свайпу. Менше вибору, більше уваги до кожного.",
+    body: "Щодня кілька ретельно підібраних анкет замість нескінченного гортання. Менше вибору, більше уваги до кожного.",
   },
   {
-    icon: MessageCircleHeart,
     title: "Говоріть по суті",
-    body: "Відповідайте на конкретні підказки замість порожнього 'привіт' — розмова починається з того, що вже важливо для вас обох.",
+    body: "Відповідайте на підказки з анкети замість порожнього «привіт». Розмова починається з того, що важливо вам обом.",
   },
 ];
 
 export function HowItWorks() {
   return (
-    <section id="how-it-works" className="bg-cream-deep/60 px-6 py-24">
-      <div className="mx-auto max-w-6xl">
-        <motion.div
-          initial={{ opacity: 0, y: 14 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-          className="max-w-xl"
-        >
-          <p className="text-sm font-medium text-clay-deep">Як це працює</p>
-          <h2 className="font-display mt-3 text-4xl text-ink">
-            Чотири кроки до усвідомленого знайомства
+    <section id="how-it-works" aria-labelledby="how-heading" className="bg-cream-deep/60 px-6 py-28 sm:py-36">
+      <div className="mx-auto max-w-7xl">
+        <Reveal className="max-w-2xl">
+          <p className="text-sm font-medium text-clay">Як це працює</p>
+          <h2 id="how-heading" className="mt-4 text-4xl leading-[1.05] text-ink sm:text-6xl">
+            Чотири кроки до <span className="italic">усвідомленого знайомства</span>
           </h2>
-        </motion.div>
+        </Reveal>
 
-        <div className="mt-14 grid gap-10 sm:grid-cols-2">
-          {steps.map((step, index) => (
-            <motion.div
+        <ol className="mt-16 grid gap-x-16 sm:grid-cols-2">
+          {STEPS.map((step, index) => (
+            <Reveal
               key={step.title}
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-80px" }}
-              transition={{ duration: 0.5, delay: index * 0.08, ease: [0.16, 1, 0.3, 1] }}
-              className="flex gap-5"
+              as="li"
+              delay={index * 0.08}
+              className="grid grid-cols-[4.5rem_1fr] gap-4 border-t border-line py-10"
             >
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white shadow-sm">
-                <step.icon className="h-5 w-5 text-clay-deep" strokeWidth={1.75} />
-              </div>
+              <span className="font-display text-6xl italic leading-none text-gold" aria-hidden="true">
+                {index + 1}
+              </span>
               <div>
-                <p className="text-xs font-medium text-ink-soft/60">
-                  0{index + 1}
-                </p>
-                <h3 className="font-display mt-1 text-xl text-ink">
-                  {step.title}
-                </h3>
-                <p className="mt-2 text-[0.95rem] leading-relaxed text-ink-soft">
-                  {step.body}
-                </p>
+                <h3 className="text-2xl text-ink">{step.title}</h3>
+                <p className="mt-3 leading-relaxed text-ink-soft">{step.body}</p>
               </div>
-            </motion.div>
+            </Reveal>
           ))}
-        </div>
+        </ol>
       </div>
     </section>
   );

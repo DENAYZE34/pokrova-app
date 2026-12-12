@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { motion } from "motion/react";
-import { VerifiedBadge } from "@/components/ui/VerifiedBadge";
+import { motion, useReducedMotion } from "motion/react";
+import { ShieldCheck } from "lucide-react";
 import { ProfileAvatar } from "@/components/ui/ProfileAvatar";
 import { TiltCard } from "@/components/ui/TiltCard";
 import { MatchChips } from "@/components/discover/MatchChips";
@@ -13,45 +13,46 @@ interface DiscoveryCardProps {
   index?: number;
 }
 
+const EASE_OUT = [0.16, 1, 0.3, 1] as const;
+
 export function DiscoveryCard({ profile, index = 0 }: DiscoveryCardProps) {
+  const reduceMotion = useReducedMotion();
+  const isVerified = profile.verificationStatus === "VERIFIED";
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 18 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.45, delay: Math.min(index, 8) * 0.06, ease: [0.16, 1, 0.3, 1] }}
-      whileHover={{ y: -4 }}
-      whileTap={{ scale: 0.98 }}
+      transition={{ duration: reduceMotion ? 0 : 0.5, delay: reduceMotion ? 0 : Math.min(index, 8) * 0.06, ease: EASE_OUT }}
     >
       <Link
         href={`/profile/${profile.id}`}
-        className="block w-full rounded-[28px] border border-line bg-white/80 p-5 shadow-[0_30px_60px_-25px_rgba(43,36,32,0.25)] backdrop-blur-sm transition-shadow hover:shadow-[0_40px_70px_-25px_rgba(43,36,32,0.35)]"
+        className="group block rounded-[28px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-4 focus-visible:ring-offset-cream"
       >
-        <TiltCard className="relative mb-4 block h-64 w-full overflow-hidden rounded-2xl">
-          <motion.div className="h-full w-full" whileHover={{ scale: 1.04 }} transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}>
-            <ProfileAvatar name={profile.name} seed={profile.id} photoUrl={profile.photoUrl} />
-          </motion.div>
-          {profile.verificationStatus === "VERIFIED" ? (
-            <div className="absolute right-3 top-3">
-              <VerifiedBadge />
+        <TiltCard className="relative aspect-[3/4] w-full">
+          <div className="relative h-full w-full overflow-hidden rounded-[28px] shadow-[0_30px_60px_-30px_rgba(26,20,18,0.55)]">
+            <div className="h-full w-full transition-transform duration-700 ease-out group-hover:scale-[1.04]">
+              <ProfileAvatar name={profile.name} seed={profile.id} photoUrl={profile.photoUrl} />
             </div>
-          ) : null}
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-espresso/85 to-transparent" />
+            <div className="absolute inset-x-0 bottom-0 p-5 text-cream">
+              <p className="flex items-center gap-2 font-display text-3xl leading-none">
+                {profile.name}, {profile.age}
+                {isVerified ? (
+                  <ShieldCheck className="h-5 w-5 text-gold" strokeWidth={2} aria-label="Профіль перевірено" />
+                ) : null}
+              </p>
+              <p className="mt-2 text-sm text-cream/80">
+                {profile.city} · {profile.denomination}
+              </p>
+            </div>
+          </div>
         </TiltCard>
 
-        <div className="flex items-baseline justify-between gap-2">
-          <p className="font-display text-xl text-ink">
-            {profile.name}, {profile.age}
-          </p>
-          <p className="text-sm text-ink-soft">{profile.city}</p>
-        </div>
-        <p className="mt-0.5 text-sm text-ink-soft/80">{profile.denomination}</p>
-
-        <div className="mt-3">
+        <div className="px-1 pt-5">
           <MatchChips reasons={profile.matchReasons} />
-        </div>
-
-        <div className="mt-4 space-y-1.5 border-t border-line pt-4">
-          <p className="text-xs font-medium text-ink-soft/70">{profile.promptQuestion}</p>
-          <p className="text-sm text-ink-soft">{profile.promptAnswer}</p>
+          <p className="mt-4 text-xs font-medium text-ink-soft/70">{profile.promptQuestion}</p>
+          <p className="mt-1 line-clamp-2 text-[0.95rem] leading-relaxed text-ink">{profile.promptAnswer}</p>
         </div>
       </Link>
     </motion.div>

@@ -16,6 +16,7 @@ export function MessageComposer({ recipientId, canSend }: MessageComposerProps) 
   const [body, setBody] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [sent, setSent] = useState(false);
+  const [notice, setNotice] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
 
   if (!canSend) {
@@ -31,6 +32,7 @@ export function MessageComposer({ recipientId, canSend }: MessageComposerProps) 
     event.preventDefault();
     setError(null);
     setSent(false);
+    setNotice(null);
     startTransition(async () => {
       const result = await sendMessageAction({ recipientId, body });
       if (!result.success) {
@@ -38,15 +40,19 @@ export function MessageComposer({ recipientId, canSend }: MessageComposerProps) 
         return;
       }
       setBody("");
-      setSent(true);
       router.refresh();
+      if (result.notice) {
+        setNotice(result.notice);
+        return;
+      }
+      setSent(true);
       setTimeout(() => setSent(false), 2000);
     });
   }
 
   return (
     <form onSubmit={handleSubmit} className="space-y-2">
-      <Toast message={error ?? (sent ? "Надіслано" : null)} tone={error ? "error" : "success"} />
+      <Toast message={error ?? notice ?? (sent ? "Надіслано" : null)} tone={error ? "error" : "success"} />
       <div className="flex items-end gap-3">
         <textarea
           value={body}

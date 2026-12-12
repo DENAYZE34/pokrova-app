@@ -160,13 +160,30 @@ const SEED_PROFILES: SeedProfile[] = [
 
 const DEMO_PASSWORD = "Demo12345!";
 
+// AI-generated demo portraits (Google Flow), fictional people; see docs/photo-brief.md.
+const SEED_PHOTOS: Record<string, string> = {
+  "maria.lviv@example.com": "/images/seed/mariia.webp",
+  "andriy.kyiv@example.com": "/images/seed/andriy.webp",
+  "oksana.ternopil@example.com": "/images/seed/oksana.webp",
+  "petro.odesa@example.com": "/images/seed/petro.webp",
+  "yulia.lviv@example.com": "/images/seed/yuliia.webp",
+  "ivan.kharkiv@example.com": "/images/seed/ivan.webp",
+  "nastya.dnipro@example.com": "/images/seed/nastia.webp",
+  "roman.lviv@example.com": "/images/seed/roman.webp",
+  "sofia.ivano.frankivsk@example.com": "/images/seed/sofiia.webp",
+  "taras.kyiv@example.com": "/images/seed/taras.webp",
+  "halyna.lutsk@example.com": "/images/seed/halyna.webp",
+  "maksym.vinnytsia@example.com": "/images/seed/maksym.webp",
+};
+
 async function main() {
   const passwordHash = await bcrypt.hash(DEMO_PASSWORD, SEED_PASSWORD_HASH_ROUNDS);
 
   for (const seedProfile of SEED_PROFILES) {
+    const photoUrl = SEED_PHOTOS[seedProfile.email] ?? null;
     await prisma.user.upsert({
       where: { email: seedProfile.email },
-      update: {},
+      update: photoUrl ? { profile: { update: { photoUrl } } } : {},
       create: {
         email: seedProfile.email,
         passwordHash,
@@ -180,6 +197,7 @@ async function main() {
             community: seedProfile.community,
             promptQuestion: seedProfile.promptQuestion,
             promptAnswer: seedProfile.promptAnswer,
+            photoUrl,
             verificationStatus: seedProfile.verified ? "VERIFIED" : "PENDING",
           },
         },
@@ -187,7 +205,99 @@ async function main() {
     });
   }
 
+  await seedConversations();
+
   console.log(`Seeded ${SEED_PROFILES.length} demo profiles. Password for all: ${DEMO_PASSWORD}`);
+}
+
+// Demo threads for the showcase login (maria.lviv@example.com). "me" = Марія.
+// The Andriy thread passes the safe period (10+ messages each way) so the
+// contact-exchange panel is unlocked; the others show earlier stages.
+type Line = ["me" | "them", string];
+
+const DEMO_CONVERSATIONS: { partner: string; hoursAgo: number; lines: Line[] }[] = [
+  {
+    partner: "andriy.kyiv@example.com",
+    hoursAgo: 96,
+    lines: [
+      ["them", "Привіт, Маріє! Прочитав твою відповідь про недільний ранок і усміхнувся: у мене майже так само, тільки кава замість чаю."],
+      ["me", "Привіт! Кава теж аргумент 🙂 А ти ходиш на ранню службу чи пізнішу?"],
+      ["them", "На пізнішу, о 10-й. Після неї ми з друзями часто йдемо на Поділ гуляти."],
+      ["me", "Звучить затишно. У Львові ми після служби збираємося з парафіянами на каву."],
+      ["them", "Я давно не був у Львові. Що б ти порадила показати людині, яка любить тихі місця?"],
+      ["me", "Личаківський парк зранку і маленькі кав'ярні біля Святого Юра. Там зовсім інший ритм міста."],
+      ["them", "Записав. А чим ти займаєшся, коли не на роботі?"],
+      ["me", "Читаю, співаю в хорі, по суботах волонтерю в нашому центрі для дітей."],
+      ["them", "Хор — це круто. Я колись грав на гітарі в молодіжному служінні, зараз більше для себе."],
+      ["me", "Може, колись заграєш щось? Мені подобаються прості пісні, без зайвого пафосу."],
+      ["them", "Домовились. А що для тебе найважливіше в стосунках?"],
+      ["me", "Чесність і щоб можна було разом молитися, навіть коли важко. А для тебе?"],
+      ["them", "Те саме. І щоб людина була поруч не лише у свята, а в звичайні вівторки."],
+      ["me", "Гарно сказав про вівторки 🙂"],
+      ["them", "Я наступного місяця буду у Львові у справах. Якщо захочеш, можемо зустрітися на ту саму каву."],
+      ["me", "Із задоволенням. Давай поки поговоримо голосом, а там вирішимо."],
+      ["them", "Супер. Тоді обміняймося контактами, тут уже відкрилося."],
+      ["me", "Так, бачу. Зараз поділюся."],
+      ["them", "Дякую за розмову, Маріє. Рідко буває так легко писати."],
+      ["me", "Взаємно, Андрію. Гарного вечора!"],
+      ["them", "І тобі. До зв'язку 🙏"],
+    ],
+  },
+  {
+    partner: "roman.lviv@example.com",
+    hoursAgo: 30,
+    lines: [
+      ["them", "Добрий день! Ми, здається, з однієї парафії, я часто буваю на вечірніх службах."],
+      ["me", "Справді? Я майже завжди на ранковій. Мабуть, тому не бачилися."],
+      ["them", "Можливо. Твоя відповідь про прогулянку з книжкою мені дуже відгукнулася. Що зараз читаєш?"],
+      ["me", "Перечитую «Листи Баламута» Льюїса. Щоразу щось нове знаходжу."],
+      ["them", "Одна з моїх улюблених! Я більше люблю «Просто християнство»."],
+    ],
+  },
+  {
+    partner: "petro.odesa@example.com",
+    hoursAgo: 6,
+    lines: [
+      ["them", "Привіт з Одеси 🌊 Твоє фото з бруківкою дуже львівське. Як справи?"],
+      ["me", "Привіт! Дякую 🙂 Усе добре, щойно з репетиції хору."],
+    ],
+  },
+  {
+    partner: "taras.kyiv@example.com",
+    hoursAgo: 2,
+    lines: [["them", "Маріє, привіт! Бачу, ти теж волонтериш. Чим саме займаєшся в центрі?"]],
+  },
+];
+
+async function seedConversations() {
+  const me = await prisma.user.findUnique({ where: { email: "maria.lviv@example.com" } });
+  if (!me) return;
+
+  for (const conversation of DEMO_CONVERSATIONS) {
+    const partner = await prisma.user.findUnique({ where: { email: conversation.partner } });
+    if (!partner) continue;
+
+    const existing = await prisma.message.count({
+      where: {
+        OR: [
+          { senderId: me.id, recipientId: partner.id },
+          { senderId: partner.id, recipientId: me.id },
+        ],
+      },
+    });
+    if (existing > 0) continue;
+
+    const start = Date.now() - conversation.hoursAgo * 60 * 60 * 1000;
+    const STEP_MS = 7 * 60 * 1000;
+    await prisma.message.createMany({
+      data: conversation.lines.map(([from, body], index) => ({
+        senderId: from === "me" ? me.id : partner.id,
+        recipientId: from === "me" ? partner.id : me.id,
+        body,
+        createdAt: new Date(start + index * STEP_MS),
+      })),
+    });
+  }
 }
 
 main()

@@ -19,6 +19,16 @@ enum VerificationStatus {
   REJECTED
 }
 
+enum ProfileStatus {
+  ACTIVE
+  PAUSED
+}
+
+enum ConnectionOutcomeKind {
+  TOGETHER
+  NOT_WORKED
+}
+
 model User {
   id           String   @id @default(cuid())
   email        String   @unique
@@ -29,6 +39,10 @@ model User {
 
   sentMessages     Message[] @relation("MessageSender")
   receivedMessages Message[] @relation("MessageRecipient")
+
+  contactSharesSent     ContactShare[]      @relation("ContactShareFrom")
+  contactSharesReceived ContactShare[]      @relation("ContactShareTo")
+  connectionOutcomes    ConnectionOutcome[]
 }
 
 model Profile {
@@ -52,7 +66,36 @@ model Profile {
   // and show likely-easy matches; the approve/reject decision stays human.
   faceMatchDistance     Float?
   verificationStatus    VerificationStatus  @default(PENDING)
+  // PAUSED hides the profile from discovery without deleting anything, so a
+  // user who left for an off-platform chat can come back in one tap
+  // (docs/retention-strategy.md).
+  status                ProfileStatus       @default(ACTIVE)
+  pausedAt              DateTime?
   createdAt             DateTime            @default(now())
+}
+
+// One row per direction: a contact becomes visible to the partner only when
+// both directions exist (mutual consent).
+model ContactShare {
+  id         String   @id @default(cuid())
+  fromUserId String
+  fromUser   User     @relation("ContactShareFrom", fields: [fromUserId], references: [id], onDelete: Cascade)
+  toUserId   String
+  toUser     User     @relation("ContactShareTo", fields: [toUserId], references: [id], onDelete: Cascade)
+  contact    String
+  createdAt  DateTime @default(now())
+
+  @@unique([fromUserId, toUserId])
+}
+
+model ConnectionOutcome {
+  id        String                @id @default(cuid())
+  userId    String
+  user      User                  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  outcome   ConnectionOutcomeKind
+  createdAt DateTime              @default(now())
+
+  @@index([userId, createdAt])
 }
 
 model Message {

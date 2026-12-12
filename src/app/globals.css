@@ -1,27 +1,30 @@
 @import "tailwindcss";
 
 /*
-  Pokrova design tokens — warm, editorial, non-"AI gradient" palette.
-  Direction: light luxury / editorial warmth, not neon-purple SaaS cliché.
-  See docs/design-reference.md for the Twinby/Hinge/CMB rationale.
+  Pokrova design tokens — light luxury, editorial, devotional.
+  One chromatic action color: garnet (the Theotokos' veil red). Gold is an
+  ornament thread only (hairlines, the rushnyk stitch), never a button.
+  Token names are kept from the first system so every component re-themes
+  at once; see docs/design-system.md.
 */
 :root {
-  --color-cream: #faf6ee;
-  --color-cream-deep: #f2ead9;
-  --color-ink: #2b2420;
-  --color-ink-soft: #5a4f45;
-  --color-clay: #c2673f;
-  --color-clay-deep: #a14e2c;
+  --color-cream: #fbf8f2;
+  --color-cream-deep: #f3ecdf;
+  --color-ink: #1f1916;
+  --color-ink-soft: #5e5249;
+  --color-clay: #7b2335;
+  --color-clay-deep: #5e1626;
   --color-sage: #6f7d5e;
   --color-sage-deep: #556147;
-  --color-gold: #b8862e;
-  --color-line: #e7ddc9;
+  --color-gold: #b08d57;
+  --color-line: #e6dccb;
+  --color-espresso: #1a1412;
 
   --background: var(--color-cream);
   --foreground: var(--color-ink);
 
-  --font-display: var(--font-fraunces);
-  --font-sans: var(--font-inter);
+  --font-display: var(--font-display-face);
+  --font-sans: var(--font-body-face);
 }
 
 @theme inline {
@@ -37,6 +40,7 @@
   --color-sage-deep: var(--color-sage-deep);
   --color-gold: var(--color-gold);
   --color-line: var(--color-line);
+  --color-espresso: var(--color-espresso);
   --font-display: var(--font-display);
   --font-sans: var(--font-sans);
 }
@@ -49,4 +53,27 @@ body {
 
 h1, h2, h3, .font-display {
   font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+h1, h2 {
+  text-wrap: balance;
+}
+
+/* Gold hairline with a centered stitch — the one ornament, used to open sections. */
+.ornament-rule {
+  height: 9px;
+  background:
+    linear-gradient(var(--color-gold), var(--color-gold)) left center / calc(50% - 10px) 1px no-repeat,
+    linear-gradient(var(--color-gold), var(--color-gold)) right center / calc(50% - 10px) 1px no-repeat,
+    linear-gradient(45deg, transparent 42%, var(--color-gold) 42% 58%, transparent 58%) center / 9px 9px no-repeat,
+    linear-gradient(-45deg, transparent 42%, var(--color-gold) 42% 58%, transparent 58%) center / 9px 9px no-repeat;
+  opacity: 0.85;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
